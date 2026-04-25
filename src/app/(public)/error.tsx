@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { APP_CONFIG } from "@/config/app";
 
 export default function PublicError({
@@ -31,12 +32,12 @@ export default function PublicError({
           >
             Try again
           </button>
-          <a
+          <Link
             href="/"
             className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors min-h-[44px] inline-flex items-center"
           >
             Go home
-          </a>
+          </Link>
         </div>
       </motion.div>
     </div>

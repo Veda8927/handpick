@@ -215,7 +215,6 @@ export const AUTH_LIMITS = {
   guaranteeToggle: { name: "guarantee_toggle", max: 10, windowMs: 60 * 60_000, blockMs: 60 * 60_000 },
   providerBookingAction: { name: "provider_booking_action", max: 30, windowMs: 60 * 60_000, blockMs: 60 * 60_000 },
   adminAction: { name: "admin_action", max: 60, windowMs: 60 * 60_000, blockMs: 60 * 60_000 },
-  sdkToken: { name: "sdk_token", max: 10, windowMs: 10 * 60_000, blockMs: 10 * 60_000 },
 } as const satisfies Record<string, RateLimitConfig>;
 
 /**

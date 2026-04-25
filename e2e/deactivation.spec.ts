@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { createTestUser, deleteTestUser, getUser, TestUser } from "./fixtures/users";
-import { login, expectLoggedIn, logout, resetRateLimits } from "./fixtures/page-helpers";
+import { login, expectLoggedIn, resetRateLimits } from "./fixtures/page-helpers";
 
 test.describe("Account deactivation (soft)", () => {
   let customer: TestUser;
