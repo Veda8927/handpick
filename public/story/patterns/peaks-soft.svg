@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" preserveAspectRatio="none">
+  <!-- Soft atmospheric wash — no sharp peaks, just a smooth vertical gradient
+       that echoes the hero section's ambient blue glow. -->
+  <defs>
+    <linearGradient id="handpick-wash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#D6E8F5" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#D6E8F5" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D6E8F5" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="600" fill="url(#handpick-wash)"/>
+</svg>

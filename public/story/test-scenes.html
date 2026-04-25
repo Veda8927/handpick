@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Story Scenes Test</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui; background: #fafafa; }
+    .scene { width: 100%; max-width: 960px; margin: 40px auto; background: white; border: 1px solid #eee; border-radius: 12px; padding: 20px; }
+    .scene h3 { font-size: 14px; color: #999; margin-bottom: 12px; font-weight: 500; }
+    svg { width: 100%; display: block; }
+    path, circle, ellipse, line { transition: none; }
+  </style>
+</head>
+<body>
+
+<!-- SCENE 1: Confused person + tangled path + business building -->
+<div class="scene">
+  <h3>Scene 1 — "Most platforms help you find a business."</h3>
+  <svg viewBox="0 0 960 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Elegant person figure — continuous flowing curves -->
+    <!-- Head -->
+    <path d="M 108 155 C 108 130 142 130 142 155 C 142 170 125 178 125 178 C 125 178 108 170 108 155 Z" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+    <!-- Hair flowing -->
+    <path d="M 110 145 C 105 130 115 118 125 115 C 135 118 145 130 140 145" stroke="#222" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Eye left -->
+    <circle cx="118" cy="148" r="2" fill="#222"/>
+    <!-- Eye right -->
+    <circle cx="132" cy="148" r="2" fill="#222"/>
+    <!-- Eyebrows (worried) -->
+    <path d="M 113 141 C 115 138 121 138 121 141" stroke="#222" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    <path d="M 129 141 C 129 138 135 138 137 141" stroke="#222" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    <!-- Mouth (slight frown) -->
+    <path d="M 118 160 C 121 157 129 157 132 160" stroke="#222" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <!-- Neck + Body — flowing line -->
+    <path d="M 125 178 L 125 195 C 125 195 125 200 125 210 L 125 270" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+    <!-- Left arm (reaching out, confused gesture) -->
+    <path d="M 125 215 C 105 205 85 210 75 225 C 70 232 72 240 80 238" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- Hand detail -->
+    <path d="M 80 238 C 82 235 78 232 76 235" stroke="#222" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    <!-- Right arm -->
+    <path d="M 125 215 C 145 205 165 215 170 230" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- Left leg -->
+    <path d="M 125 270 C 118 290 108 310 98 330 C 95 336 92 340 88 345" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- Right leg -->
+    <path d="M 125 270 C 132 290 142 310 152 330 C 155 336 158 340 162 345" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- Shoes -->
+    <path d="M 88 345 C 82 348 78 346 76 342" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M 162 345 C 168 348 172 346 174 342" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+    <!-- Question marks -->
+    <path d="M 68 120 C 68 105 85 100 88 112 C 90 120 76 124 76 132" stroke="#aaa" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <circle cx="76" cy="140" r="2" fill="#aaa"/>
+    <path d="M 155 108 C 155 96 168 92 170 102 C 172 108 160 112 160 118" stroke="#ccc" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <circle cx="160" cy="124" r="1.8" fill="#ccc"/>
+
+    <!-- Tangled confusing path — organic, flowing -->
+    <path d="M 175 220 C 220 160 240 280 300 200 C 340 140 330 290 400 210 S 470 120 500 200 S 560 100 600 190 S 660 140 700 200 C 720 230 735 210 740 200" stroke="#bbb" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+
+    <!-- Business building — clean lines, slightly stylized -->
+    <path d="M 770 130 L 770 320 L 910 320 L 910 130 Z" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Roof -->
+    <path d="M 758 130 L 840 80 L 922 130" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Chimney -->
+    <path d="M 875 80 L 875 55 L 895 55 L 895 95" stroke="#222" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <!-- Windows row 1 -->
+    <rect x="790" y="155" width="25" height="30" rx="3" stroke="#666" stroke-width="1.5" fill="none"/>
+    <rect x="828" y="155" width="25" height="30" rx="3" stroke="#666" stroke-width="1.5" fill="none"/>
+    <rect x="866" y="155" width="25" height="30" rx="3" stroke="#666" stroke-width="1.5" fill="none"/>
+    <!-- Windows row 2 -->
+    <rect x="790" y="205" width="25" height="30" rx="3" stroke="#666" stroke-width="1.5" fill="none"/>
+    <rect x="828" y="205" width="25" height="30" rx="3" stroke="#666" stroke-width="1.5" fill="none"/>
+    <rect x="866" y="205" width="25" height="30" rx="3" stroke="#666" stroke-width="1.5" fill="none"/>
+    <!-- Door -->
+    <path d="M 822 270 L 822 320 L 858 320 L 858 270 C 858 258 822 258 822 270 Z" stroke="#222" stroke-width="1.8" fill="none"/>
+    <circle cx="850" cy="295" r="3.5" stroke="#222" stroke-width="1.5" fill="none"/>
+    <!-- Sign above door -->
+    <rect x="810" y="248" width="60" height="14" rx="2" stroke="#aaa" stroke-width="1" fill="none"/>
+    <line x1="818" y1="255" x2="862" y2="255" stroke="#ccc" stroke-width="1"/>
+    <!-- Steps -->
+    <path d="M 815 320 L 815 330 L 865 330 L 865 320" stroke="#222" stroke-width="1.5" fill="none"/>
+    <path d="M 808 330 L 808 340 L 872 340 L 872 330" stroke="#222" stroke-width="1.5" fill="none"/>
+  </svg>
+</div>
+
+<!-- SCENE 2: Lonely person, empty space -->
+<div class="scene">
+  <h3>Scene 2 — "Not your person."</h3>
+  <svg viewBox="0 0 960 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Person centered — smaller, muted -->
+    <!-- Head -->
+    <path d="M 462 170 C 462 148 498 148 498 170 C 498 182 490 188 480 192 C 470 188 462 182 462 170 Z" stroke="#bbb" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <!-- Sad eyes looking down -->
+    <circle cx="473" cy="167" r="1.8" fill="#bbb"/>
+    <circle cx="487" cy="167" r="1.8" fill="#bbb"/>
+    <!-- Sad mouth -->
+    <path d="M 473 178 C 476 181 484 181 487 178" stroke="#bbb" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    <!-- Body — slightly hunched -->
+    <path d="M 480 192 C 480 195 479 200 478 210 L 476 265" stroke="#bbb" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <!-- Arms hanging down, dejected -->
+    <path d="M 478 218 C 460 212 448 225 445 245 C 444 252 446 255 450 253" stroke="#bbb" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <path d="M 478 218 C 496 212 508 225 511 245 C 512 252 510 255 506 253" stroke="#bbb" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <!-- Legs -->
+    <path d="M 476 265 C 470 285 462 305 455 320" stroke="#bbb" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <path d="M 476 265 C 482 285 490 305 497 320" stroke="#bbb" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+
+    <!-- Floating broken lines — fragments of failed connections -->
+    <path d="M 280 180 L 255 175" stroke="#e0e0e0" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M 300 240 L 278 248" stroke="#e8e8e8" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 260 300 L 240 295" stroke="#ececec" stroke-width="0.8" stroke-linecap="round"/>
+    <path d="M 660 175 L 685 170" stroke="#e0e0e0" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M 680 235 L 702 242" stroke="#e8e8e8" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 700 295 L 718 290" stroke="#ececec" stroke-width="0.8" stroke-linecap="round"/>
+
+    <!-- Ellipsis dots below — waiting, uncertainty -->
+    <circle cx="440" cy="355" r="4" fill="#d5d5d5"/>
+    <circle cx="465" cy="355" r="4" fill="#d5d5d5"/>
+    <circle cx="490" cy="355" r="4" fill="#d5d5d5"/>
+  </svg>
+</div>
+
+<!-- SCENE 3: Two people connected -->
+<div class="scene">
+  <h3>Scene 3 — "The right person changes everything."</h3>
+  <svg viewBox="0 0 960 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Left person (customer) — happy, open posture -->
+    <!-- Head -->
+    <path d="M 138 180 C 138 158 172 158 172 180 C 172 192 164 198 155 202 C 146 198 138 192 138 180 Z" stroke="#222" stroke-width="2" fill="none"/>
+    <!-- Happy eyes -->
+    <path d="M 147 175 C 147 172 151 172 151 175" stroke="#222" stroke-width="1.5" fill="none"/>
+    <path d="M 159 175 C 159 172 163 172 163 175" stroke="#222" stroke-width="1.5" fill="none"/>
+    <!-- Smile -->
+    <path d="M 147 186 C 150 192 160 192 163 186" stroke="#222" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <!-- Body -->
+    <path d="M 155 202 L 155 275" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+    <!-- Arms — open, welcoming -->
+    <path d="M 155 230 C 130 218 112 228 105 248 C 102 256 106 260 112 256" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M 155 230 C 180 218 200 222 215 235" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- Wave lines from hand -->
+    <path d="M 215 230 L 222 224" stroke="#999" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 218 237 L 226 234" stroke="#999" stroke-width="1" stroke-linecap="round"/>
+    <!-- Legs — standing confident -->
+    <path d="M 155 275 C 148 295 138 315 128 340" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M 155 275 C 162 295 172 315 182 340" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M 128 340 C 122 343 118 341 116 337" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M 182 340 C 188 343 192 341 194 337" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+    <!-- Beautiful clean arc connecting two people -->
+    <path d="M 215 190 C 330 90 630 90 745 190" stroke="#222" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+    <!-- Heart at top of arc -->
+    <path d="M 472 98 C 472 85 485 78 485 92 C 485 78 498 85 498 98 L 485 115 Z" stroke="#222" stroke-width="1.8" fill="none"/>
+
+    <!-- Small sparkles along arc -->
+    <path d="M 340 130 L 344 120 L 348 130" stroke="#ccc" stroke-width="1" stroke-linecap="round" fill="none"/>
+    <path d="M 342 125 L 346 125" stroke="#ccc" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 615 130 L 619 120 L 623 130" stroke="#ccc" stroke-width="1" stroke-linecap="round" fill="none"/>
+    <path d="M 617 125 L 621 125" stroke="#ccc" stroke-width="1" stroke-linecap="round"/>
+
+    <!-- Right person (professional) — confident, tools -->
+    <!-- Head -->
+    <path d="M 788 180 C 788 158 822 158 822 180 C 822 192 814 198 805 202 C 796 198 788 192 788 180 Z" stroke="#222" stroke-width="2" fill="none"/>
+    <!-- Confident eyes -->
+    <path d="M 797 175 C 797 172 801 172 801 175" stroke="#222" stroke-width="1.5" fill="none"/>
+    <path d="M 809 175 C 809 172 813 172 813 175" stroke="#222" stroke-width="1.5" fill="none"/>
+    <!-- Smile -->
+    <path d="M 797 186 C 800 192 810 192 813 186" stroke="#222" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <!-- Body -->
+    <path d="M 805 202 L 805 275" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+    <!-- Arms — one holding a tool -->
+    <path d="M 805 230 C 780 218 762 228 755 248" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- Thumbs up gesture -->
+    <path d="M 755 248 C 752 240 745 238 742 242 C 739 246 742 254 748 256 L 758 252" stroke="#222" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <path d="M 805 230 C 830 218 848 222 855 235" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- Legs -->
+    <path d="M 805 275 C 798 295 788 315 778 340" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M 805 275 C 812 295 822 315 832 340" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M 778 340 C 772 343 768 341 766 337" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M 832 340 C 838 343 842 341 844 337" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- Tool belt -->
+    <path d="M 785 268 L 825 268" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 790 268 L 790 280" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M 800 268 L 800 282" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M 810 268 L 810 280" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M 820 268 L 820 278" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- SCENE 4: Portfolio, Reviews, Price -->
+<div class="scene">
+  <h3>Scene 4 — "See the work. Know the price."</h3>
+  <svg viewBox="0 0 960 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Portfolio / Work frame — with landscape inside -->
+    <rect x="80" y="60" width="200" height="160" rx="8" stroke="#333" stroke-width="2" fill="none"/>
+    <rect x="95" y="75" width="170" height="110" rx="4" stroke="#ddd" stroke-width="1.2" fill="none"/>
+    <!-- Mountain landscape sketch inside -->
+    <path d="M 95 175 L 140 110 L 170 145 L 210 85 L 255 140 L 265 175" stroke="#aaa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Sun -->
+    <circle cx="240" cy="95" r="14" stroke="#ccc" stroke-width="1.2" fill="none"/>
+    <!-- Rays -->
+    <path d="M 240 76 L 240 72 M 256 83 L 259 80 M 259 95 L 263 95 M 256 107 L 259 110 M 240 114 L 240 118 M 224 107 L 221 110 M 221 95 L 217 95 M 224 83 L 221 80" stroke="#ddd" stroke-width="1" stroke-linecap="round"/>
+    <!-- Caption lines below image -->
+    <line x1="95" y1="200" x2="250" y2="200" stroke="#ddd" stroke-width="1.5"/>
+    <line x1="95" y1="212" x2="220" y2="212" stroke="#eee" stroke-width="1.2"/>
+    <!-- Label -->
+    <text x="180" y="255" font-size="15" fill="#aaa" font-family="system-ui" font-weight="600" text-anchor="middle">WORK</text>
+
+    <!-- Star / Reviews -->
+    <!-- Big star -->
+    <path d="M 480 75 L 495 118 L 542 122 L 507 152 L 518 198 L 480 175 L 442 198 L 453 152 L 418 122 L 465 118 Z" stroke="#333" stroke-width="2" stroke-linejoin="round" fill="none"/>
+    <!-- Smaller accent stars -->
+    <path d="M 400 65 L 405 78 L 418 80 L 408 88 L 411 101 L 400 94 L 389 101 L 392 88 L 382 80 L 395 78 Z" stroke="#ccc" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+    <path d="M 555 60 L 559 70 L 570 72 L 562 78 L 564 89 L 555 84 L 546 89 L 548 78 L 540 72 L 551 70 Z" stroke="#ddd" stroke-width="1" stroke-linejoin="round" fill="none"/>
+    <!-- Rating bar -->
+    <line x1="445" y1="215" x2="515" y2="215" stroke="#ddd" stroke-width="1.5"/>
+    <line x1="455" y1="227" x2="505" y2="227" stroke="#eee" stroke-width="1.2"/>
+    <!-- Tiny stars in a row -->
+    <text x="480" y="255" font-size="15" fill="#aaa" font-family="system-ui" font-weight="600" text-anchor="middle">REVIEWS</text>
+
+    <!-- Price tag -->
+    <path d="M 680 70 L 850 70 L 870 135 L 850 200 L 680 200 Z" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Hole in tag -->
+    <circle cx="705" cy="135" r="12" stroke="#333" stroke-width="1.8" fill="none"/>
+    <!-- String from hole -->
+    <path d="M 696 125 C 685 118 678 120 680 130 C 682 140 690 138 692 130" stroke="#aaa" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <!-- Dollar sign — elegant -->
+    <path d="M 770 100 C 752 100 748 118 765 122 C 782 126 788 145 768 148" stroke="#333" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <line x1="768" y1="92" x2="768" y2="156" stroke="#333" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Price lines -->
+    <line x1="720" y1="215" x2="830" y2="215" stroke="#ddd" stroke-width="1.5"/>
+    <line x1="740" y1="227" x2="810" y2="227" stroke="#eee" stroke-width="1.2"/>
+    <text x="765" y="255" font-size="15" fill="#aaa" font-family="system-ui" font-weight="600" text-anchor="middle">PRICE</text>
+  </svg>
+</div>
+
+<!-- SCENE 5: Handpick reveal -->
+<div class="scene">
+  <h3>Scene 5 — "Handpick."</h3>
+  <svg viewBox="0 0 960 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Elegant flowing S-curve -->
+    <path d="M 280 280 C 280 180 380 120 480 150 C 580 180 680 120 680 20" stroke="#1B6CA8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <!-- Decorative circles along curve -->
+    <circle cx="340" cy="195" r="5" fill="#1B6CA8" opacity="0.6"/>
+    <circle cx="420" cy="145" r="6" fill="#1B6CA8" opacity="0.4"/>
+    <circle cx="540" cy="155" r="5" fill="#1B6CA8" opacity="0.5"/>
+    <circle cx="630" cy="70" r="4" fill="#1B6CA8" opacity="0.3"/>
+    <!-- Sparkle at top -->
+    <path d="M 680 20 L 685 8 L 690 20" stroke="#1B6CA8" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <path d="M 675 14 L 695 14" stroke="#1B6CA8" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</div>
+
+</body>
+</html>

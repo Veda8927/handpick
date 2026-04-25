@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Handpick Story — CSS Illustrations</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, system-ui, sans-serif; background: #fff; color: #1a1a1a; }
+
+  .scene {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scene-label {
+    position: absolute;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #ccc;
+    top: 20px;
+    left: 20px;
+  }
+
+  /* ═══════════════════════════════════════════
+     PERSON — Reusable CSS character
+     ═══════════════════════════════════════════ */
+  .person {
+    position: relative;
+    width: 100px;
+    height: 220px;
+  }
+  .person .head {
+    position: absolute;
+    width: 52px;
+    height: 56px;
+    background: #fff;
+    border: 2.5px solid #1a1a1a;
+    border-radius: 50% 50% 48% 48%;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    z-index: 2;
+  }
+  .person .hair {
+    position: absolute;
+    width: 58px;
+    height: 30px;
+    border: 2.5px solid #1a1a1a;
+    border-bottom: none;
+    border-radius: 50% 50% 0 0;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -4px;
+    background: #1a1a1a;
+    z-index: 3;
+  }
+  .person .eye {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #1a1a1a;
+    border-radius: 50%;
+    top: 22px;
+    z-index: 4;
+  }
+  .person .eye.left { left: calc(50% - 14px); }
+  .person .eye.right { left: calc(50% + 8px); }
+
+  .person .mouth {
+    position: absolute;
+    width: 14px;
+    height: 7px;
+    border: 2px solid #1a1a1a;
+    border-top: none;
+    border-radius: 0 0 50% 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 35px;
+    z-index: 4;
+  }
+  .person .mouth.sad {
+    border: none;
+    border-top: 2px solid #1a1a1a;
+    border-radius: 50% 50% 0 0;
+    top: 37px;
+  }
+  .person .mouth.neutral {
+    border: none;
+    border-bottom: 2px solid #1a1a1a;
+    border-radius: 0;
+    width: 10px;
+    height: 0;
+    top: 38px;
+  }
+
+  .person .neck {
+    position: absolute;
+    width: 3px;
+    height: 12px;
+    background: #1a1a1a;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 54px;
+  }
+  .person .body {
+    position: absolute;
+    width: 50px;
+    height: 60px;
+    border: 2.5px solid #1a1a1a;
+    border-radius: 12px 12px 4px 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 64px;
+    background: #fff;
+  }
+  .person .arm {
+    position: absolute;
+    width: 45px;
+    height: 3px;
+    background: #1a1a1a;
+    top: 78px;
+    border-radius: 2px;
+  }
+  .person .arm.left {
+    right: calc(50% + 22px);
+    transform-origin: right center;
+    transform: rotate(-20deg);
+  }
+  .person .arm.right {
+    left: calc(50% + 22px);
+    transform-origin: left center;
+    transform: rotate(20deg);
+  }
+  .person .arm::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #1a1a1a;
+    border-radius: 50%;
+    background: #fff;
+    top: -6px;
+  }
+  .person .arm.left::after { left: -8px; }
+  .person .arm.right::after { right: -8px; }
+
+  .person .leg {
+    position: absolute;
+    width: 3px;
+    height: 55px;
+    background: #1a1a1a;
+    top: 122px;
+    border-radius: 2px;
+  }
+  .person .leg.left { left: calc(50% - 12px); transform: rotate(5deg); }
+  .person .leg.right { left: calc(50% + 9px); transform: rotate(-5deg); }
+  .person .shoe {
+    position: absolute;
+    width: 20px;
+    height: 10px;
+    border: 2px solid #1a1a1a;
+    border-radius: 10px 10px 4px 4px;
+    top: 174px;
+    background: #1a1a1a;
+  }
+  .person .shoe.left { left: calc(50% - 22px); }
+  .person .shoe.right { left: calc(50% + 2px); }
+
+  /* Muted version */
+  .person.muted .head,
+  .person.muted .body { border-color: #ccc; }
+  .person.muted .hair { background: #ccc; border-color: #ccc; }
+  .person.muted .eye { background: #ccc; }
+  .person.muted .mouth { border-color: #ccc; }
+  .person.muted .neck,
+  .person.muted .arm,
+  .person.muted .leg { background: #ccc; }
+  .person.muted .arm::after { border-color: #ccc; }
+  .person.muted .shoe { border-color: #ccc; background: #ccc; }
+
+  /* Arms raised */
+  .person .arm.raised-left {
+    transform: rotate(-70deg);
+  }
+  .person .arm.raised-right {
+    transform: rotate(70deg);
+  }
+  .person .arm.wave {
+    transform: rotate(-110deg);
+  }
+
+  /* ═══════════════════════════════════════════
+     SCENE 1 — Frustrated search
+     ═══════════════════════════════════════════ */
+  .scene1 .illustration {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: relative;
+    width: 800px;
+  }
+  .scene1 .person-area { flex-shrink: 0; width: 120px; position: relative; }
+  .scene1 .tangled-path {
+    flex: 1;
+    height: 80px;
+    position: relative;
+  }
+  .scene1 .tangled-path svg { width: 100%; height: 100%; }
+  .scene1 .building {
+    flex-shrink: 0;
+    width: 140px;
+    height: 200px;
+    position: relative;
+  }
+  .building .wall {
+    position: absolute;
+    bottom: 0;
+    width: 120px;
+    height: 160px;
+    border: 2.5px solid #1a1a1a;
+    border-radius: 4px 4px 0 0;
+    left: 10px;
+    background: #fff;
+  }
+  .building .roof {
+    position: absolute;
+    bottom: 158px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 70px solid transparent;
+    border-right: 70px solid transparent;
+    border-bottom: 40px solid #1a1a1a;
+  }
+  .building .roof-inner {
+    position: absolute;
+    bottom: 158px;
+    left: 3px;
+    width: 0;
+    height: 0;
+    border-left: 67px solid transparent;
+    border-right: 67px solid transparent;
+    border-bottom: 37px solid #fff;
+  }
+  .building .window {
+    position: absolute;
+    width: 22px;
+    height: 26px;
+    border: 2px solid #666;
+    border-radius: 3px;
+    background: #f8f8f8;
+  }
+  .building .window .cross-h { position: absolute; width: 100%; height: 2px; background: #999; top: 50%; transform: translateY(-50%); }
+  .building .window .cross-v { position: absolute; height: 100%; width: 2px; background: #999; left: 50%; transform: translateX(-50%); }
+  .building .door {
+    position: absolute;
+    width: 30px;
+    height: 50px;
+    border: 2.5px solid #1a1a1a;
+    border-bottom: none;
+    border-radius: 15px 15px 0 0;
+    bottom: 0;
+    left: 55px;
+  }
+  .building .doorknob {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border: 2px solid #1a1a1a;
+    border-radius: 50%;
+    bottom: 20px;
+    left: 62px;
+  }
+
+  .question-mark {
+    position: absolute;
+    font-size: 28px;
+    font-weight: 300;
+    color: #bbb;
+  }
+
+  .scene1 .text-area {
+    position: absolute;
+    bottom: 12%;
+    left: 8%;
+  }
+  .scene1 .text-area p {
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #1a1a1a;
+    max-width: 400px;
+  }
+
+  /* ═══════════════════════════════════════════
+     SCENE 2 — Alone
+     ═══════════════════════════════════════════ */
+  .scene2 { background: #fefefe; }
+  .scene2 .illustration {
+    position: relative;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .scene2 .fragments {
+    position: absolute;
+    width: 600px;
+    height: 300px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .fragment {
+    position: absolute;
+    height: 2px;
+    background: #e8e8e8;
+    border-radius: 1px;
+  }
+  .dots {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+  }
+  .dots .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d0d0d0;
+  }
+
+  .scene2 .text-area {
+    position: absolute;
+    top: 15%;
+    right: 8%;
+    text-align: right;
+  }
+  .scene2 .text-area p {
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #bbb;
+  }
+
+  /* ═══════════════════════════════════════════
+     SCENE 3 — Connection
+     ═══════════════════════════════════════════ */
+  .scene3 .illustration {
+    position: relative;
+    width: 700px;
+    height: 320px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .scene3 .arc {
+    position: absolute;
+    top: 0;
+    left: 80px;
+    right: 80px;
+    height: 120px;
+  }
+  .scene3 .heart {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28px;
+    color: #1a1a1a;
+    line-height: 1;
+  }
+  .scene3 .sparkle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+  }
+  .scene3 .sparkle::before,
+  .scene3 .sparkle::after {
+    content: '';
+    position: absolute;
+    background: #ddd;
+    border-radius: 1px;
+  }
+  .scene3 .sparkle::before { width: 10px; height: 2px; top: 4px; left: 0; }
+  .scene3 .sparkle::after { width: 2px; height: 10px; top: 0; left: 4px; }
+
+  .scene3 .text-area {
+    position: absolute;
+    bottom: 8%;
+    left: 8%;
+  }
+  .scene3 .text-area p {
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #1a1a1a;
+    max-width: 420px;
+  }
+
+  /* ═══════════════════════════════════════════
+     SCENE 4 — Details
+     ═══════════════════════════════════════════ */
+  .scene4 .illustration {
+    display: flex;
+    gap: 80px;
+    align-items: flex-start;
+  }
+  .detail-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .detail-card .icon-area {
+    width: 160px;
+    height: 140px;
+    border: 2.5px solid #1a1a1a;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .detail-card .label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #999;
+  }
+  .detail-card .icon-area svg { width: 60%; height: 60%; }
+
+  .scene4 .text-area {
+    position: absolute;
+    top: 12%;
+    right: 8%;
+    text-align: right;
+  }
+  .scene4 .text-area p {
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #888;
+  }
+
+  /* ═══════════════════════════════════════════
+     SCENE 5 — Reveal
+     ═══════════════════════════════════════════ */
+  .scene5 {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .scene5 .brand {
+    font-size: 80px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #1B6CA8 0%, #5B4DA0 50%, #1D7A4F 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .scene5 .tagline {
+    font-size: 15px;
+    color: #999;
+    letter-spacing: 0.02em;
+  }
+  .scene5 .swirl svg {
+    width: 200px;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- SCENE 1 -->
+<div class="scene scene1">
+  <span class="scene-label">Scene 1</span>
+  <div class="illustration">
+    <div class="person-area">
+      <div class="person" style="transform: scale(0.85)">
+        <div class="hair"></div>
+        <div class="head">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="mouth sad"></div>
+        </div>
+        <div class="neck"></div>
+        <div class="body"></div>
+        <div class="arm left raised-left"></div>
+        <div class="arm right"></div>
+        <div class="leg left"></div>
+        <div class="leg right"></div>
+        <div class="shoe left"></div>
+        <div class="shoe right"></div>
+      </div>
+      <span class="question-mark" style="top: -20px; left: 0;">?</span>
+      <span class="question-mark" style="top: -35px; left: 50px; font-size: 22px; color: #d5d5d5;">?</span>
+    </div>
+
+    <div class="tangled-path">
+      <svg viewBox="0 0 500 80" fill="none">
+        <path d="M 0 40 C 40 0 60 80 100 40 C 140 0 160 80 200 40 C 240 0 260 80 300 40 C 340 0 360 80 400 40 C 440 0 460 60 500 40" stroke="#ccc" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="building">
+      <div class="roof"></div>
+      <div class="roof-inner"></div>
+      <div class="wall">
+        <div class="window" style="top: 15px; left: 12px;">
+          <div class="cross-h"></div><div class="cross-v"></div>
+        </div>
+        <div class="window" style="top: 15px; right: 12px;">
+          <div class="cross-h"></div><div class="cross-v"></div>
+        </div>
+        <div class="window" style="top: 65px; left: 12px;">
+          <div class="cross-h"></div><div class="cross-v"></div>
+        </div>
+        <div class="window" style="top: 65px; right: 12px;">
+          <div class="cross-h"></div><div class="cross-v"></div>
+        </div>
+      </div>
+      <div class="door"></div>
+      <div class="doorknob"></div>
+    </div>
+  </div>
+  <div class="text-area">
+    <p>Most platforms help you find a business.</p>
+  </div>
+</div>
+
+<!-- SCENE 2 -->
+<div class="scene scene2">
+  <span class="scene-label">Scene 2</span>
+  <div class="illustration">
+    <div class="fragments">
+      <div class="fragment" style="width: 30px; top: 40px; left: 50px; transform: rotate(-15deg);"></div>
+      <div class="fragment" style="width: 20px; top: 120px; left: 80px; transform: rotate(10deg);"></div>
+      <div class="fragment" style="width: 25px; top: 200px; left: 30px; transform: rotate(-5deg);"></div>
+      <div class="fragment" style="width: 30px; top: 50px; right: 50px; transform: rotate(20deg);"></div>
+      <div class="fragment" style="width: 22px; top: 140px; right: 70px; transform: rotate(-10deg);"></div>
+      <div class="fragment" style="width: 18px; top: 220px; right: 40px; transform: rotate(5deg);"></div>
+    </div>
+    <div class="person muted" style="transform: scale(0.75)">
+      <div class="hair"></div>
+      <div class="head">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="mouth sad"></div>
+      </div>
+      <div class="neck"></div>
+      <div class="body"></div>
+      <div class="arm left" style="transform: rotate(10deg);"></div>
+      <div class="arm right" style="transform: rotate(-10deg);"></div>
+      <div class="leg left"></div>
+      <div class="leg right"></div>
+      <div class="shoe left"></div>
+      <div class="shoe right"></div>
+    </div>
+    <div class="dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+  <div class="text-area">
+    <p>Not your person.</p>
+  </div>
+</div>
+
+<!-- SCENE 3 -->
+<div class="scene scene3">
+  <span class="scene-label">Scene 3</span>
+  <div class="illustration">
+    <div class="arc">
+      <svg viewBox="0 0 540 120" fill="none" style="width:100%;height:100%">
+        <path d="M 0 120 C 80 0 460 0 540 120" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div class="heart">♡</div>
+      <div class="sparkle" style="top: 30px; left: 80px;"></div>
+      <div class="sparkle" style="top: 25px; right: 90px;"></div>
+    </div>
+
+    <div class="person" style="transform: scale(0.8); z-index: 2;">
+      <div class="hair"></div>
+      <div class="head">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="mouth"></div>
+      </div>
+      <div class="neck"></div>
+      <div class="body"></div>
+      <div class="arm left wave"></div>
+      <div class="arm right raised-right"></div>
+      <div class="leg left"></div>
+      <div class="leg right"></div>
+      <div class="shoe left"></div>
+      <div class="shoe right"></div>
+    </div>
+
+    <div class="person" style="transform: scale(0.8); z-index: 2;">
+      <div class="hair"></div>
+      <div class="head">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="mouth"></div>
+      </div>
+      <div class="neck"></div>
+      <div class="body" style="background: #f0f0f0;"></div>
+      <div class="arm left raised-left"></div>
+      <div class="arm right"></div>
+      <div class="leg left"></div>
+      <div class="leg right"></div>
+      <div class="shoe left"></div>
+      <div class="shoe right"></div>
+    </div>
+  </div>
+  <div class="text-area">
+    <p>The right person changes everything.</p>
+  </div>
+</div>
+
+<!-- SCENE 4 -->
+<div class="scene scene4">
+  <span class="scene-label">Scene 4</span>
+  <div class="illustration">
+    <div class="detail-card">
+      <div class="icon-area">
+        <svg viewBox="0 0 60 60" fill="none">
+          <rect x="5" y="5" width="50" height="40" rx="4" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M 5 35 L 20 18 L 30 28 L 42 12 L 55 28" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="44" cy="16" r="5" stroke="#ccc" stroke-width="1.5"/>
+          <line x1="10" y1="52" x2="50" y2="52" stroke="#ddd" stroke-width="2" stroke-linecap="round"/>
+          <line x1="10" y1="58" x2="38" y2="58" stroke="#eee" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="label">Work</span>
+    </div>
+    <div class="detail-card">
+      <div class="icon-area">
+        <svg viewBox="0 0 60 60" fill="none">
+          <path d="M 30 5 L 36 22 L 55 24 L 41 36 L 44 55 L 30 46 L 16 55 L 19 36 L 5 24 L 24 22 Z" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="label">Reviews</span>
+    </div>
+    <div class="detail-card">
+      <div class="icon-area">
+        <svg viewBox="0 0 60 60" fill="none">
+          <path d="M 10 12 L 45 12 L 52 30 L 45 48 L 10 48 Z" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="18" cy="30" r="5" stroke="#1a1a1a" stroke-width="1.5"/>
+          <path d="M 34 20 C 29 20 28 28 33 29 C 38 30 39 38 34 39" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+          <line x1="33" y1="16" x2="33" y2="43" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="label">Price</span>
+    </div>
+  </div>
+  <div class="text-area">
+    <p>See the work.<br>Know the price.</p>
+  </div>
+</div>
+
+<!-- SCENE 5 -->
+<div class="scene scene5">
+  <span class="scene-label">Scene 5</span>
+  <div class="swirl">
+    <svg viewBox="0 0 200 120" fill="none">
+      <path d="M 20 110 C 20 50 80 10 100 55 C 120 100 180 60 180 10" stroke="#1B6CA8" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="50" cy="65" r="4" fill="#1B6CA8" opacity="0.4"/>
+      <circle cx="100" cy="72" r="5" fill="#1B6CA8" opacity="0.3"/>
+      <circle cx="150" cy="35" r="4" fill="#1B6CA8" opacity="0.4"/>
+    </svg>
+  </div>
+  <p class="brand">Handpick.</p>
+  <p class="tagline">Find the right professional. Not just any professional.</p>
+</div>
+
+</body>
+</html>

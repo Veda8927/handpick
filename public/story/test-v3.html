@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Handpick Story v3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, system-ui, sans-serif; background: #fff; color: #111; -webkit-font-smoothing: antialiased; }
+
+  .scene {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 60px 40px;
+    overflow: hidden;
+  }
+
+  /* ═══════════════════════════════════════════
+     TYPOGRAPHY — Text does the heavy lifting
+     ═══════════════════════════════════════════ */
+  .big-text {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    max-width: 700px;
+  }
+  .sub-text {
+    font-size: clamp(15px, 2vw, 18px);
+    font-weight: 400;
+    color: #888;
+    line-height: 1.6;
+    max-width: 480px;
+    margin-top: 16px;
+  }
+  .muted { color: #bbb; }
+  .accent { color: #1B6CA8; }
+
+  /* ═══════════════════════════════════════════
+     SCENE 1 — Row of identical businesses
+     ═══════════════════════════════════════════ */
+  .scene1 { gap: 60px; }
+
+  .businesses-row {
+    display: flex;
+    gap: 24px;
+    align-items: flex-end;
+  }
+  .biz-card {
+    width: 130px;
+    height: 170px;
+    border: 2px solid #e0e0e0;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    background: #fafafa;
+  }
+  .biz-card .biz-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #eee;
+  }
+  .biz-card .biz-name {
+    width: 60px;
+    height: 8px;
+    background: #ddd;
+    border-radius: 4px;
+  }
+  .biz-card .biz-line {
+    width: 45px;
+    height: 6px;
+    background: #eee;
+    border-radius: 3px;
+  }
+  .biz-card .mystery {
+    position: absolute;
+    bottom: -12px;
+    right: -8px;
+    width: 32px;
+    height: 32px;
+    background: #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #999;
+    font-weight: 600;
+    border: 2px solid #fff;
+  }
+
+  /* Person looking at businesses */
+  .scene1 .looker {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .mini-person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .mini-person .mp-head {
+    width: 28px;
+    height: 28px;
+    border: 2.5px solid #111;
+    border-radius: 50%;
+    position: relative;
+  }
+  .mini-person .mp-head::before {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 16px;
+    background: #111;
+    border-radius: 16px 16px 0 0;
+    top: -5px;
+    left: -4px;
+  }
+  .mini-person .mp-body {
+    width: 2.5px;
+    height: 24px;
+    background: #111;
+  }
+  .mini-person .mp-arms {
+    width: 30px;
+    height: 2.5px;
+    background: #111;
+    border-radius: 2px;
+    margin-top: -18px;
+  }
+  .mini-person .mp-legs {
+    display: flex;
+    gap: 8px;
+  }
+  .mini-person .mp-leg {
+    width: 2.5px;
+    height: 22px;
+    background: #111;
+    border-radius: 2px;
+  }
+  .mini-person .mp-leg:first-child { transform: rotate(8deg); }
+  .mini-person .mp-leg:last-child { transform: rotate(-8deg); }
+
+  .mini-person.muted .mp-head { border-color: #ccc; }
+  .mini-person.muted .mp-head::before { background: #ccc; }
+  .mini-person.muted .mp-body,
+  .mini-person.muted .mp-arms,
+  .mini-person.muted .mp-leg { background: #ccc; }
+
+  /* Arrow */
+  .arrow-right {
+    width: 40px;
+    height: 2px;
+    background: #ddd;
+    position: relative;
+  }
+  .arrow-right::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -4px;
+    border: 5px solid transparent;
+    border-left: 6px solid #ddd;
+  }
+
+  /* ═══════════════════════════════════════════
+     SCENE 2 — Random person assigned
+     ═══════════════════════════════════════════ */
+  .scene2 { gap: 48px; }
+
+  .bad-match {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .mystery-person {
+    width: 80px;
+    height: 100px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .mystery-person .qmark {
+    font-size: 36px;
+    font-weight: 700;
+    color: #ccc;
+  }
+  .mystery-person .silhouette {
+    width: 36px;
+    height: 36px;
+    background: #d0d0d0;
+    border-radius: 50%;
+    position: absolute;
+    top: 14px;
+  }
+  .mystery-person .silhouette-body {
+    width: 50px;
+    height: 30px;
+    background: #d0d0d0;
+    border-radius: 25px 25px 0 0;
+    position: absolute;
+    bottom: 12px;
+    left: 15px;
+  }
+
+  .not-equal {
+    font-size: 32px;
+    font-weight: 300;
+    color: #ddd;
+  }
+
+  .result-bad {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: 2px solid #f0e0e0;
+    border-radius: 12px;
+    background: #fef8f8;
+  }
+  .result-bad .x-mark {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #f5e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #c88;
+    font-weight: 700;
+  }
+  .result-bad span {
+    font-size: 14px;
+    color: #b88;
+    font-weight: 500;
+  }
+
+  /* ═══════════════════════════════════════════
+     SCENE 3 — Browse real people
+     ═══════════════════════════════════════════ */
+  .scene3 { gap: 50px; }
+
+  .pro-cards-row {
+    display: flex;
+    gap: 20px;
+  }
+  .pro-card {
+    width: 155px;
+    border: 2px solid #e8e8e8;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .pro-card:hover {
+    border-color: #1B6CA8;
+    box-shadow: 0 8px 24px rgba(27, 108, 168, 0.1);
+  }
+  .pro-card.highlighted {
+    border-color: #1B6CA8;
+    box-shadow: 0 8px 24px rgba(27, 108, 168, 0.12);
+  }
+  .pro-card .photo {
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(135deg, #f5f0eb, #ebe5de);
+    position: relative;
+  }
+  .pro-card .photo .avatar {
+    position: absolute;
+    bottom: -16px;
+    left: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #ddd;
+    border: 2.5px solid #fff;
+  }
+  .pro-card .photo .avatar.dark { background: #aaa; }
+  .pro-card .photo .avatar.med { background: #c4b5a5; }
+  .pro-card .info {
+    padding: 22px 14px 14px;
+  }
+  .pro-card .info .name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111;
+  }
+  .pro-card .info .specialty {
+    font-size: 11px;
+    color: #999;
+    margin-top: 2px;
+  }
+  .pro-card .info .rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #666;
+  }
+  .pro-card .info .rating .stars {
+    color: #f5a623;
+    font-size: 12px;
+  }
+  .pro-card .info .price {
+    font-size: 12px;
+    font-weight: 600;
+    color: #111;
+    margin-top: 6px;
+  }
+  .pro-card .info .badge {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: #e8f5ee;
+    color: #1D7A4F;
+  }
+
+  /* Cursor pointer pointing at card */
+  .pointer-hand {
+    font-size: 28px;
+    margin-top: -10px;
+    margin-left: 40px;
+    align-self: flex-start;
+    transform: rotate(-15deg);
+  }
+
+  /* ═══════════════════════════════════════════
+     SCENE 4 — Details zoom
+     ═══════════════════════════════════════════ */
+  .scene4 { gap: 50px; }
+
+  .detail-blocks {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .d-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 170px;
+  }
+  .d-block .d-icon {
+    width: 80px;
+    height: 80px;
+    border: 2px solid #e0e0e0;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fafafa;
+  }
+  .d-block .d-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+  .d-block .d-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #aaa;
+  }
+  .d-block .d-desc {
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* ═══════════════════════════════════════════
+     SCENE 5 — Direct connection
+     ═══════════════════════════════════════════ */
+  .scene5 { gap: 40px; }
+
+  .direct-connect {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .connect-line {
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .connect-line .line {
+    width: 100%;
+    height: 2.5px;
+    background: linear-gradient(90deg, #111, #1B6CA8);
+    border-radius: 2px;
+  }
+  .connect-line .no-middleman {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #1B6CA8;
+  }
+
+  .brand-reveal {
+    text-align: center;
+  }
+  .brand-reveal .brand-name {
+    font-size: clamp(52px, 8vw, 88px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    background: linear-gradient(135deg, #1B6CA8 0%, #5B4DA0 50%, #1D7A4F 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .brand-reveal .tagline {
+    font-size: 15px;
+    color: #999;
+    margin-top: 8px;
+    letter-spacing: 0.01em;
+  }
+
+  /* Visual separator */
+  .scene + .scene {
+    border-top: 1px solid #f0f0f0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ SCENE 1: Businesses all look the same ═══ -->
+<div class="scene scene1">
+  <div class="looker">
+    <div class="mini-person">
+      <div class="mp-head"></div>
+      <div class="mp-body"></div>
+      <div class="mp-arms"></div>
+      <div class="mp-legs">
+        <div class="mp-leg"></div>
+        <div class="mp-leg"></div>
+      </div>
+    </div>
+    <div class="arrow-right"></div>
+    <div class="businesses-row">
+      <div class="biz-card">
+        <div class="biz-icon"></div>
+        <div class="biz-name"></div>
+        <div class="biz-line"></div>
+        <div class="mystery">?</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-icon"></div>
+        <div class="biz-name"></div>
+        <div class="biz-line"></div>
+        <div class="mystery">?</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-icon"></div>
+        <div class="biz-name"></div>
+        <div class="biz-line"></div>
+        <div class="mystery">?</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-icon"></div>
+        <div class="biz-name"></div>
+        <div class="biz-line"></div>
+        <div class="mystery">?</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align: center; margin-top: 20px;">
+    <p class="big-text">Most platforms help you<br>find a business.</p>
+    <p class="sub-text">They all look the same from outside. You pick one, hope for the best, and get whoever they send.</p>
+  </div>
+</div>
+
+<!-- ═══ SCENE 2: Random person, bad experience ═══ -->
+<div class="scene scene2">
+  <div class="bad-match">
+    <div class="mystery-person">
+      <div class="silhouette"></div>
+      <div class="silhouette-body"></div>
+    </div>
+    <div class="not-equal">≠</div>
+    <div class="mini-person" style="transform: scale(1.2);">
+      <div class="mp-head"></div>
+      <div class="mp-body"></div>
+      <div class="mp-arms"></div>
+      <div class="mp-legs">
+        <div class="mp-leg"></div>
+        <div class="mp-leg"></div>
+      </div>
+    </div>
+    <div class="result-bad">
+      <div class="x-mark">✕</div>
+      <span>Wrong fit</span>
+    </div>
+  </div>
+  <div style="text-align: center;">
+    <p class="big-text muted">Not your person.</p>
+    <p class="sub-text">You don't choose who does the work. Someone gets assigned. You hope they're good. Usually, they're just available.</p>
+  </div>
+</div>
+
+<!-- ═══ SCENE 3: Browse real profiles ═══ -->
+<div class="scene scene3">
+  <div class="pro-cards-row">
+    <div class="pro-card">
+      <div class="photo" style="background: linear-gradient(135deg, #f0ebe5, #e5ddd5);">
+        <div class="avatar dark"></div>
+      </div>
+      <div class="info">
+        <div class="name">Alex J.</div>
+        <div class="specialty">Color Specialist</div>
+        <div class="rating"><span class="stars">★★★★★</span> 4.9</div>
+        <div class="price">From $55</div>
+      </div>
+    </div>
+    <div class="pro-card highlighted">
+      <div class="photo" style="background: linear-gradient(135deg, #e8eff5, #dde5ed);">
+        <div class="avatar med"></div>
+      </div>
+      <div class="info">
+        <div class="name">Maria G.</div>
+        <div class="specialty">Curly Hair Expert</div>
+        <div class="rating"><span class="stars">★★★★★</span> 4.8</div>
+        <div class="price">From $45</div>
+        <div class="badge">Try Risk-Free</div>
+      </div>
+    </div>
+    <div class="pro-card">
+      <div class="photo" style="background: linear-gradient(135deg, #f5f0e8, #ebe3d8);">
+        <div class="avatar"></div>
+      </div>
+      <div class="info">
+        <div class="name">Jordan T.</div>
+        <div class="specialty">Braids & Locs</div>
+        <div class="rating"><span class="stars">★★★★</span> 4.7</div>
+        <div class="price">From $65</div>
+      </div>
+    </div>
+    <div class="pro-card">
+      <div class="photo" style="background: linear-gradient(135deg, #eee8f5, #e0d8ec);">
+        <div class="avatar dark"></div>
+      </div>
+      <div class="info">
+        <div class="name">Sam P.</div>
+        <div class="specialty">Fades & Grooming</div>
+        <div class="rating"><span class="stars">★★★★★</span> 4.6</div>
+        <div class="price">From $25</div>
+        <div class="badge" style="background: #eee8f5; color: #5B4DA0;">New on Handpick</div>
+      </div>
+    </div>
+  </div>
+  <div class="pointer-hand">👆</div>
+  <div style="text-align: center;">
+    <p class="big-text">The right person<br>changes everything.</p>
+    <p class="sub-text">Browse real people. See their actual work, read their reviews, compare prices. Then choose.</p>
+  </div>
+</div>
+
+<!-- ═══ SCENE 4: See work, reviews, price ═══ -->
+<div class="scene scene4">
+  <div class="detail-blocks">
+    <div class="d-block">
+      <div class="d-icon">
+        <svg viewBox="0 0 36 36" fill="none">
+          <rect x="3" y="3" width="30" height="22" rx="3" stroke="#333" stroke-width="2"/>
+          <path d="M 3 20 L 12 10 L 18 16 L 26 6 L 33 14" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="27" cy="10" r="3" stroke="#ccc" stroke-width="1.3"/>
+          <line x1="6" y1="30" x2="30" y2="30" stroke="#ddd" stroke-width="2" stroke-linecap="round"/>
+          <line x1="6" y1="34" x2="22" y2="34" stroke="#eee" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="d-label">Their Work</span>
+      <span class="d-desc">Real portfolio photos. Before you commit.</span>
+    </div>
+    <div class="d-block">
+      <div class="d-icon">
+        <svg viewBox="0 0 36 36" fill="none">
+          <path d="M 18 3 L 22 14 L 34 15 L 25 23 L 28 34 L 18 28 L 8 34 L 11 23 L 2 15 L 14 14 Z" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="d-label">Real Reviews</span>
+      <span class="d-desc">From verified customers. Not anonymous.</span>
+    </div>
+    <div class="d-block">
+      <div class="d-icon">
+        <svg viewBox="0 0 36 36" fill="none">
+          <path d="M 6 8 L 26 8 L 32 18 L 26 28 L 6 28 Z" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="12" cy="18" r="3" stroke="#333" stroke-width="1.5"/>
+          <path d="M 21 12 C 18 12 17 17 20 18 C 23 19 24 24 21 25" stroke="#333" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="20" y1="10" x2="20" y2="27" stroke="#333" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="d-label">Clear Price</span>
+      <span class="d-desc">No hidden fees. Price shown before you book.</span>
+    </div>
+  </div>
+  <div style="text-align: center;">
+    <p class="big-text" style="color: #666;">See the work.<br>Know the price.</p>
+  </div>
+</div>
+
+<!-- ═══ SCENE 5: Direct connection + brand reveal ═══ -->
+<div class="scene scene5">
+  <div class="direct-connect">
+    <div class="mini-person" style="transform: scale(1.3);">
+      <div class="mp-head"></div>
+      <div class="mp-body"></div>
+      <div class="mp-arms"></div>
+      <div class="mp-legs">
+        <div class="mp-leg"></div>
+        <div class="mp-leg"></div>
+      </div>
+    </div>
+    <div class="connect-line">
+      <div class="line"></div>
+      <div class="no-middleman">Direct</div>
+    </div>
+    <div class="mini-person" style="transform: scale(1.3);">
+      <div class="mp-head"></div>
+      <div class="mp-body"></div>
+      <div class="mp-arms"></div>
+      <div class="mp-legs">
+        <div class="mp-leg"></div>
+        <div class="mp-leg"></div>
+      </div>
+    </div>
+  </div>
+  <div class="brand-reveal">
+    <p class="brand-name">Handpick.</p>
+    <p class="tagline">Find the right professional. Not just any professional.</p>
+  </div>
+</div>
+
+</body>
+</html>
